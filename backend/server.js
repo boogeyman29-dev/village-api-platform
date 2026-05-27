@@ -48,6 +48,27 @@ LIMIT 100
 
 const PORT = 3000;
 
+app.post("/login", async (req, res) => {
+
+  const { email, password } = req.body;
+
+  if (
+    email === "admin@gmail.com" &&
+    password === "123456"
+  ) {
+
+    return res.json({
+      success: true,
+      token: "sample_token",
+    });
+  }
+
+  res.status(401).json({
+    success: false,
+    message: "Invalid credentials",
+  });
+
+});
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });

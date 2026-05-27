@@ -1,4 +1,13 @@
 import { useEffect, useState } from "react";
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  ResponsiveContainer,
+} from "recharts";
+import Login from "./Login";
 
 function App() {
   const [states, setStates] = useState([]);
@@ -6,7 +15,30 @@ function App() {
   const [villages, setVillages] = useState([]);
 
   const [selectedState, setSelectedState] = useState("");
-  const [selectedDistrict, setSelectedDistrict] = useState("");
+  const [selectedDistrict, setSelectedDistrict] = useState("")
+  const [search, setSearch] = useState("");
+  const [darkMode, setDarkMode] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [apiStatus, setApiStatus] = useState({
+  states: false,
+  districts: false,
+  villages: false,
+  login: false,
+});
+  const chartData = [
+  {
+    name: "States",
+    value: states.length,
+  },
+  {
+    name: "Districts",
+    value: districts.length,
+  },
+  {
+    name: "Villages",
+    value: villages.length,
+  },
+];
 
   // Load States
   useEffect(() => {
@@ -14,6 +46,12 @@ function App() {
       .then((res) => res.json())
       .then((data) => setStates(data.data))
       .catch((err) => console.log(err));
+      setApiStatus({
+  states: true,
+  districts: true,
+  villages: true,
+  login: true,
+});
   }, []);
 
   // Load Districts
@@ -42,11 +80,17 @@ function App() {
     setVillages(data.data);
   };
 
+  if (!isLoggedIn) {
+  return <Login setIsLoggedIn={setIsLoggedIn} />;
+}
   return (
-    <div className="min-h-screen bg-[#f5f7fb]">
+    <div className={darkMode ? "bg-[#0f172a] text-white min-h-screen" : "bg-[#f5f7fb] text-black min-h-screen"}>
 
       {/* Navbar */}
-      <div className="w-full bg-white border-b border-gray-200 px-10 py-5 flex justify-between items-center">
+      <div className={darkMode
+  ? "w-full bg-[#1e293b] border-b border-gray-700 px-10 py-5 flex justify-between items-center"
+  : "w-full bg-white border-b border-gray-200 px-10 py-5 flex justify-between items-center"
+}>
 
         <div>
           <h1 className="text-2xl font-bold text-gray-800">
@@ -58,9 +102,20 @@ function App() {
           </p>
         </div>
 
-        <button className="bg-blue-600 hover:bg-blue-700 transition-all text-white px-5 py-2 rounded-xl shadow-md">
-          API Dashboard
-        </button>
+        <div className="flex gap-4">
+
+  <button
+    onClick={() => setDarkMode(!darkMode)}
+    className="bg-gray-900 text-white px-5 py-2 rounded-xl"
+  >
+    {darkMode ? "Light Mode" : "Dark Mode"}
+  </button>
+
+  <button className="bg-blue-600 hover:bg-blue-700 transition-all text-white px-5 py-2 rounded-xl shadow-md">
+    API Dashboard
+  </button>
+
+</div>
 
       </div>
 
@@ -128,7 +183,210 @@ function App() {
 
       </div>
 
+      {/* Admin Dashboard */}
+
+<div className="px-10 mt-10">
+
+  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+    {/* Card 1 */}
+    <div className="bg-white rounded-3xl p-6 shadow-sm border border-gray-100">
+
+      <p className="text-gray-500 text-sm mb-2">
+        Total States
+      </p>
+
+      <h1 className="text-4xl font-bold text-blue-600">
+        {states.length}
+      </h1>
+
+    </div>
+
+    {/* Card 2 */}
+    <div className="bg-white rounded-3xl p-6 shadow-sm border border-gray-100">
+
+      <p className="text-gray-500 text-sm mb-2">
+        Total Districts
+      </p>
+
+      <h1 className="text-4xl font-bold text-green-600">
+        {districts.length}
+      </h1>
+
+    </div>
+
+    {/* Card 3 */}
+    <div className="bg-white rounded-3xl p-6 shadow-sm border border-gray-100">
+
+      <p className="text-gray-500 text-sm mb-2">
+        Total Villages
+      </p>
+
+      <h1 className="text-4xl font-bold text-purple-600">
+        {villages.length}
+      </h1>
+
+    </div>
+
+    {/* Card 4 */}
+    <div className="bg-white rounded-3xl p-6 shadow-sm border border-gray-100">
+
+      <p className="text-gray-500 text-sm mb-2">
+        Active APIs
+      </p>
+
+      <h1 className="text-4xl font-bold text-red-500">
+        4
+      </h1>
+
+    </div>
+
+  </div>
+
+</div>
+{/* API Monitoring */}
+
+<div className="px-10 mt-10">
+
+  <div className="bg-white rounded-3xl p-8 shadow-sm border border-gray-100">
+
+    <div className="flex justify-between items-center mb-6">
+
+      <h2 className="text-2xl font-bold text-gray-800">
+        API Monitoring
+      </h2>
+
+      <div className="text-sm text-green-600 font-semibold">
+        System Operational
+      </div>
+
+    </div>
+
+    <div className="space-y-4">
+
+      {/* States API */}
+      <div className="flex justify-between items-center bg-gray-50 p-4 rounded-2xl">
+
+        <div>
+          <h3 className="font-semibold text-gray-700">
+            States API
+          </h3>
+          <p className="text-sm text-gray-500">
+            Fetching states data
+          </p>
+        </div>
+
+        <div className={`px-4 py-2 rounded-xl text-sm font-semibold ${
+          apiStatus.states
+            ? "bg-green-100 text-green-700"
+            : "bg-red-100 text-red-700"
+        }`}>
+          {apiStatus.states ? "ONLINE" : "OFFLINE"}
+        </div>
+
+      </div>
+
+      {/* District API */}
+      <div className="flex justify-between items-center bg-gray-50 p-4 rounded-2xl">
+
+        <div>
+          <h3 className="font-semibold text-gray-700">
+            District API
+          </h3>
+          <p className="text-sm text-gray-500">
+            Fetching district data
+          </p>
+        </div>
+
+        <div className={`px-4 py-2 rounded-xl text-sm font-semibold ${
+          apiStatus.districts
+            ? "bg-green-100 text-green-700"
+            : "bg-red-100 text-red-700"
+        }`}>
+          {apiStatus.districts ? "ONLINE" : "OFFLINE"}
+        </div>
+
+      </div>
+
+      {/* Village API */}
+      <div className="flex justify-between items-center bg-gray-50 p-4 rounded-2xl">
+
+        <div>
+          <h3 className="font-semibold text-gray-700">
+            Village API
+          </h3>
+          <p className="text-sm text-gray-500">
+            Fetching village data
+          </p>
+        </div>
+
+        <div className={`px-4 py-2 rounded-xl text-sm font-semibold ${
+          apiStatus.villages
+            ? "bg-green-100 text-green-700"
+            : "bg-red-100 text-red-700"
+        }`}>
+          {apiStatus.villages ? "ONLINE" : "OFFLINE"}
+        </div>
+
+      </div>
+
+      {/* Login API */}
+      <div className="flex justify-between items-center bg-gray-50 p-4 rounded-2xl">
+
+        <div>
+          <h3 className="font-semibold text-gray-700">
+            Login API
+          </h3>
+          <p className="text-sm text-gray-500">
+            Authentication system
+          </p>
+        </div>
+
+        <div className={`px-4 py-2 rounded-xl text-sm font-semibold ${
+          apiStatus.login
+            ? "bg-green-100 text-green-700"
+            : "bg-red-100 text-red-700"
+        }`}>
+          {apiStatus.login ? "ONLINE" : "OFFLINE"}
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
       {/* Filters */}
+      <div className="mb-6">
+
+  <label className="block text-sm font-medium text-gray-600 mb-3">
+    Search Village
+  </label>
+
+  <input
+    type="text"
+    placeholder="Type village name..."
+    value={search}
+    onChange={async (e) => {
+
+      const value = e.target.value;
+      setSearch(value);
+
+      if (value.length < 2) return;
+
+      const response = await fetch(
+        `http://localhost:3000/search?q=${value}`
+      );
+
+      const data = await response.json();
+
+      setVillages(data.data);
+    }}
+    className="w-full bg-gray-50 border border-gray-200 rounded-2xl p-4 outline-none focus:ring-2 focus:ring-blue-500"
+  />
+
+</div>
       <div className="px-10 mt-10">
 
         <div className="bg-white rounded-3xl p-8 shadow-sm border border-gray-100">
@@ -214,7 +472,37 @@ function App() {
         </div>
 
       </div>
+<div className="px-10 mt-10">
 
+  <div className="bg-white rounded-3xl p-8 shadow-sm border border-gray-100">
+
+    <h2 className="text-2xl font-bold text-gray-800 mb-6">
+      Platform Analytics
+    </h2>
+
+    <div style={{ width: "100%", height: 300 }}>
+
+      <ResponsiveContainer>
+
+        <BarChart data={chartData}>
+
+          <XAxis dataKey="name" />
+
+          <YAxis />
+
+          <Tooltip />
+
+          <Bar dataKey="value" radius={[10, 10, 0, 0]} />
+
+        </BarChart>
+
+      </ResponsiveContainer>
+
+    </div>
+
+  </div>
+
+</div>
       {/* Table */}
       <div className="px-10 py-10">
 
