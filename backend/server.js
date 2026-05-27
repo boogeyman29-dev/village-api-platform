@@ -22,7 +22,7 @@ app.get("/", (req, res) => {
   });
 });
 
-app.get("/villages", async (req, res) => {
+app.get("/raw_villages", async (req, res) => {
   try {
     const result = await pool.query(`
      SELECT *
@@ -41,7 +41,7 @@ LIMIT 100
 
     res.status(500).json({
       success: false,
-      message: "Error fetching villages",
+      message: "Error fetching raw_villages",
     });
   }
 });
@@ -102,7 +102,9 @@ app.get("/search", async (req, res) => {
   }
 });
 app.get("/states", async (req, res) => {
+
   try {
+
     const result = await pool.query(`
       SELECT DISTINCT state_name
       FROM raw_villages
@@ -111,17 +113,20 @@ app.get("/states", async (req, res) => {
 
     res.json({
       success: true,
-      count: result.rows.length,
       data: result.rows,
     });
+
   } catch (error) {
+
     console.log(error);
 
     res.status(500).json({
       success: false,
-      message: "Error fetching states",
+      message: "Server Error",
     });
+
   }
+
 });
 app.get("/districts", async (req, res) => {
   try {
@@ -181,7 +186,7 @@ app.get("/subdistricts", async (req, res) => {
     });
   }
 });
-app.get("/villages-by-subdistrict", async (req, res) => {
+app.get("/raw_villages-by-subdistrict", async (req, res) => {
   try {
     const subdistrict = req.query.subdistrict;
 
@@ -207,7 +212,7 @@ app.get("/villages-by-subdistrict", async (req, res) => {
 
     res.status(500).json({
       success: false,
-      message: "Error fetching villages",
+      message: "Error fetching raw_villages",
     });
   }
 });

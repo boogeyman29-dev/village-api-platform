@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function Login({ setIsLoggedIn }) {
+function Login({ onLogin }) {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -10,7 +10,7 @@ function Login({ setIsLoggedIn }) {
     try {
 
       const response = await fetch(
-        "http://localhost:3000/login",
+        "https://village-api-platform-production-1a32.up.railway.app/login",
         {
           method: "POST",
           headers: {
@@ -27,8 +27,13 @@ function Login({ setIsLoggedIn }) {
 
       if (data.success) {
 
+        // Save Login Token
+        localStorage.setItem("token", "loggedin");
+
+        // Login Success
+        onLogin();
+
         alert("Login Successful 🚀");
-        setIsLoggedIn(true);
 
       } else {
 
@@ -60,7 +65,7 @@ function Login({ setIsLoggedIn }) {
           Login to access Village API Dashboard
         </p>
 
-        {/* Email Input */}
+        {/* Email */}
         <input
           type="email"
           placeholder="Enter Email"
@@ -69,7 +74,7 @@ function Login({ setIsLoggedIn }) {
           className="w-full border border-gray-200 rounded-2xl p-4 mb-4 outline-none focus:ring-2 focus:ring-blue-500"
         />
 
-        {/* Password Input */}
+        {/* Password */}
         <input
           type="password"
           placeholder="Enter Password"
@@ -78,7 +83,7 @@ function Login({ setIsLoggedIn }) {
           className="w-full border border-gray-200 rounded-2xl p-4 mb-6 outline-none focus:ring-2 focus:ring-blue-500"
         />
 
-        {/* Login Button */}
+        {/* Button */}
         <button
           onClick={handleLogin}
           className="w-full bg-blue-600 hover:bg-blue-700 transition-all text-white p-4 rounded-2xl font-semibold"
