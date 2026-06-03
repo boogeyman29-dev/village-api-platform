@@ -4,25 +4,44 @@
 
 Village API Platform is a full-stack web application that provides village-level location intelligence data across India.
 
-The platform allows users to search villages, browse states and districts, authenticate through a login system, and view analytics through an interactive dashboard.
+The platform allows users to:
 
-This project was developed as part of a Data Analyst / Full Stack Development internship project.
+* Search villages by name
+* Browse states and districts
+* View village records
+* Access analytics through charts and dashboards
+* Authenticate through a login system
+
+This project was developed as part of an internship project to demonstrate full-stack development, database management, API development, and data visualization skills.
 
 ---
 
 ## Features
 
-* User Authentication (Login System)
-* State-wise Village Data Access
-* District Filtering
+### Authentication
+
+* Login System
+* Session Persistence using Local Storage
+
+### Data Management
+
+* State-wise Village Data
+* District-wise Filtering
 * Village Search Functionality
 * PostgreSQL Database Integration
-* REST API Architecture
-* Analytics Dashboard
-* Interactive Charts
-* Dark Mode Support
-* Railway Backend Deployment
+
+### Analytics
+
+* Interactive Dashboard
+* Village Statistics
+* State and District Counts
+* Charts using Recharts
+
+### User Experience
+
 * Responsive UI
+* Dark Mode Support
+* Modern Dashboard Design
 
 ---
 
@@ -31,6 +50,7 @@ This project was developed as part of a Data Analyst / Full Stack Development in
 ### Frontend
 
 * React.js
+* Vite
 * Tailwind CSS
 * Recharts
 
@@ -43,9 +63,10 @@ This project was developed as part of a Data Analyst / Full Stack Development in
 
 * PostgreSQL
 
-### Deployment
+### Version Control
 
-* Railway
+* Git
+* GitHub
 
 ---
 
@@ -55,51 +76,45 @@ VillageAPIProject
 
 ├── backend
 
-│ ├── server.js
+│   ├── server.js
 
-│ ├── package.json
+│   ├── package.json
 
-│ └── prisma
+│   └── prisma
 
 │
 
 ├── frontend
 
-│ ├── src
+│   ├── src
 
-│ ├── public
+│   ├── public
 
-│ └── package.json
+│   ├── package.json
+
+│   └── vite.config.js
 
 │
 
-├── .gitignore
+├── README.md
 
-└── README.md
+└── .gitignore
 
 ---
 
-## Installation
+## Database Structure
 
-### Clone Repository
+Main Table:
 
-git clone YOUR_GITHUB_REPOSITORY_LINK
+raw_villages
 
-### Backend Setup
+### Fields
 
-cd backend
-
-npm install
-
-node server.js
-
-### Frontend Setup
-
-cd frontend
-
-npm install
-
-npm run dev
+* state_name
+* district_name
+* subdistrict_name
+* village_name
+* village_code
 
 ---
 
@@ -113,49 +128,135 @@ GET /
 
 POST /login
 
-### States
+### Get States
 
 GET /states
 
-### Districts
+### Get Districts
 
 GET /districts?state=STATE_NAME
+
+### Get Subdistricts
+
+GET /subdistricts?district=DISTRICT_NAME
 
 ### Search Villages
 
 GET /search?q=VILLAGE_NAME
 
-### Subdistricts
+### Villages by Subdistrict
 
-GET /subdistricts?district=DISTRICT_NAME
+GET /raw_villages-by-subdistrict?subdistrict=SUBDISTRICT_NAME
 
 ---
 
-## Database
+## Installation Guide
 
-The application uses PostgreSQL to store village-level location intelligence data.
+### 1. Clone Repository
 
-Main Table:
+git clone YOUR_GITHUB_REPOSITORY_LINK
+
+### 2. Backend Setup
+
+cd backend
+
+npm install
+
+node server.js
+
+Backend runs on:
+
+http://localhost:3000
+
+### 3. Frontend Setup
+
+cd frontend
+
+npm install
+
+npm run dev
+
+Frontend runs on:
+
+http://localhost:5173
+
+---
+
+## Database Setup
+
+### Step 1
+
+Install PostgreSQL
+
+### Step 2
+
+Create Database
+
+Database Name:
+
+villageapi
+
+### Step 3
+
+Import Dataset
+
+Import the provided village dataset into:
 
 raw_villages
 
-Fields:
+table.
 
-* state_name
-* district_name
-* subdistrict_name
-* village_name
-* village_code
+### Step 4
+
+Update Database Credentials
+
+Open:
+
+backend/server.js
+
+Update:
+
+* host
+* user
+* password
+* database
+* port
+
+according to your PostgreSQL configuration.
 
 ---
 
-## Deployment
+## Demo Credentials
 
-Backend deployed on Railway.
+Email:
 
-Backend URL:
+[admin@gmail.com](mailto:admin@gmail.com)
 
-https://village-api-platform-production-1a32.up.railway.app
+Password:
+
+123456
+
+---
+
+## Current Project Status
+
+### Completed
+
+* Frontend Development
+* Backend Development
+* PostgreSQL Integration
+* Login Authentication
+* Village Search
+* State and District Filtering
+* Dashboard Analytics
+* Dark Mode
+* GitHub Version Control
+
+### Deployment Status
+
+This project is currently configured for local execution and testing.
+
+Frontend and Backend run successfully on a local development environment.
 
 ---
 
@@ -163,13 +264,17 @@ https://village-api-platform-production-1a32.up.railway.app
 
 * JWT Authentication
 * Role-Based Access Control
-* Export Data to CSV
+* CSV Export
 * Advanced Analytics Dashboard
-* API Usage Monitoring
 * User Management
+* API Rate Limiting
+* Cloud Deployment
 
 ---
 
 ## Author
 
 Developed as part of Internship Project Submission.
+
+Tech Stack: React.js, Node.js, Express.js, PostgreSQL, Tailwind CSS
+
